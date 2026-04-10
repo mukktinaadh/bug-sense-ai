@@ -1,0 +1,8 @@
+{
+  "title": "API returns 500 on null user_id",
+  "description": "When calling /api/users with user_id=null, the API returns a 500 Internal Server Error instead of returning an empty list or appropriate error response.",
+  "expected": "Should return empty list or 400 with helpful error message",
+  "actual": "Returns 500 Internal Server Error",
+  "environment": "Python 3.11, FastAPI, PostgreSQL",
+  "reproduction_hints": "Pass null for user_id parameter"
+}

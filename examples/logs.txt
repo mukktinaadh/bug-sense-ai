@@ -1,0 +1,17 @@
+2026-04-09 10:15:23 INFO Starting API server on port 8000
+2026-04-09 10:15:24 INFO Database connection established
+2026-04-09 10:15:30 WARN Retry attempt 1 for external API call
+2026-04-09 10:15:31 ERROR Request to /api/users failed
+Traceback (most recent call last):
+  File "/app/api/users.py", line 45, in get_users
+    user_id = request.query_params.get("user_id")
+  File "/app/api/users.py", line 23, in process_params
+    result = db.query(User).filter(User.id == user_id).first()
+  File "/app/db/models.py", line 112, in __eq__
+    def __eq__(self, other):
+        if other is None:
+            raise ValueError("Cannot compare User.id with None")
+ValueError: Cannot compare User.id with None
+2026-04-09 10:15:31 ERROR Unhandled exception in request handler
+2026-04-09 10:15:31 INFO Response: 500 Internal Server Error
+2026-04-09 10:15:35 INFO Graceful shutdown initiated
